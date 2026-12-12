@@ -411,10 +411,16 @@ async def main():
     print("v7 (always active + location report)")
     set_high_priority()
     await client.start()
+
+    # ---- show which account this copy is logged in as (startup only) ----
+    me = await client.get_me()
+    full_name = " ".join(filter(None, [me.first_name, me.last_name])) or "no name"
+    uname = f" (@{me.username})" if me.username else ""
+    print(f"Logged in as: {full_name}{uname} | id {me.id}")
+    # ---------------------------------------------------------------------
+
     global CHANNEL_INPUT, CHANNEL_ID, GROUP_INPUT
     CHANNEL_INPUT = await client.get_input_entity(CHANNEL)
-    entity = await client.get_entity(CHANNEL_INPUT)
-    CHANNEL_ID = entity.id
 
     # discussion group of the channel -> listen to it for instant comment-thread ids
     group = None
