@@ -12,6 +12,13 @@ on:
       minutes:
         description: "How many minutes to keep the bot running"
         default: "120"
+      poll:
+        description: "POLL: ask Telegram for new posts too? (1 = yes, 0 = no)"
+        type: choice
+        options:
+          - "1"
+          - "0"
+        default: "1"
   # Optional automatic start (GitHub cron can start several minutes LATE, so manual start is safer):
   # schedule:
   #   - cron: "45 11 * * *"      # UTC time
@@ -63,7 +70,7 @@ jobs:
           SESSION: ${{ secrets.SESSION }}
           CHANNEL: ${{ secrets.CHANNEL }}
           INSTANCE: A               # <- A / B / C: a different letter in each repository
-          POLL: "1"                 # 1 = ask Telegram for new posts too (your real channel delivered posts 4-5s late)
+          POLL: ${{ inputs.poll || '1' }}   # chosen when you press "Run workflow" (default 1)
           # NOTIFY_TO: "me"         # where win/loss + alerts go (default: your Saved Messages)
         run: |
           # timeout exits with 124 when the time is up: that is normal, not a failure
